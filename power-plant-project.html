@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Power Plants: Capacity, Output and the Saudi Data Gap - Husnain Zahoor</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.6;
+  color: #1e293b;
+  background: #ffffff;
+}
+:root {
+  --primary: #0f172a;
+  --secondary: #0ea5e9;
+  --accent: #06b6d4;
+  --text: #334155;
+  --light-bg: #f8fafc;
+}
+.project-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: white;
+  padding: 120px 3rem 60px;
+  position: relative;
+  overflow: hidden;
+}
+.project-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(6, 182, 212, 0.1)"/></svg>');
+  background-size: cover;
+  opacity: 0.3;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  transition: all 0.3s;
+}
+.back-button:hover { gap: 12px; }
+.project-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+.project-subtitle {
+  font-size: 1.3rem;
+  color: #cbd5e1;
+  margin-bottom: 2rem;
+  max-width: 800px;
+}
+.project-meta {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+}
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.meta-item i { color: var(--accent); font-size: 1.2rem; }
+.meta-label { font-size: 0.9rem; opacity: 0.8; }
+.meta-value { font-weight: 600; font-size: 1.1rem; }
+.project-content { padding: 80px 3rem; background: #ffffff; }
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.main-content { max-width: 800px; }
+.sidebar { position: sticky; top: 100px; height: fit-content; }
+h2 {
+  color: var(--primary);
+  font-size: 2.2rem;
+  margin: 3rem 0 1.5rem;
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 10px;
+}
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 60px; height: 4px;
+  background: linear-gradient(90deg, var(--secondary), var(--accent));
+  border-radius: 2px;
+}
+h3 { color: var(--primary); font-size: 1.5rem; margin: 2rem 0 1rem; font-weight: 600; }
+p { color: var(--text); line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.1rem; }
+ul, ol { color: var(--text); line-height: 1.8; margin-bottom: 1.5rem; padding-left: 1.5rem; }
+li { margin-bottom: 0.8rem; font-size: 1.1rem; }
+strong { color: var(--primary); }
+.info-card {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 2rem 0;
+  border-left: 4px solid var(--secondary);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.info-card h4 { color: var(--secondary); font-size: 1.2rem; margin-bottom: 1rem; font-weight: 600; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.stat-card {
+  background: linear-gradient(135deg, var(--secondary), var(--accent));
+  color: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(6, 182, 212, 0.2);
+}
+.stat-value { font-size: 2.2rem; font-weight: 700; display: block; line-height: 1; }
+.stat-label { font-size: 0.95rem; opacity: 0.9; margin-top: 0.5rem; }
+.tech-tags { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.5rem 0; }
+.tech-tag {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.sidebar-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  border: 1px solid #e2e8f0;
+}
+.sidebar-card h3 {
+  color: var(--primary);
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2e8f0;
+}
+.project-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--secondary), var(--accent));
+  color: white;
+  padding: 14px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  width: 100%;
+  justify-content: center;
+  transition: all 0.3s;
+  margin-top: 1rem;
+  border: none;
+  cursor: pointer;
+}
+.project-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3); }
+footer { background: #020617; color: #94a3b8; text-align: center; padding: 3rem 2rem; margin-top: 4rem; }
+.footer-content { max-width: 1200px; margin: 0 auto; }
+.footer-links { display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0; flex-wrap: wrap; }
+.footer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.footer-link:hover { background: rgba(255, 255, 255, 0.1); color: white; }
+.copyright { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+@media (max-width: 1024px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+}
+@media (max-width: 768px) {
+  .project-header { padding: 100px 1.5rem 40px; }
+  .project-title { font-size: 2.5rem; }
+  .project-content { padding: 60px 1.5rem; }
+  .project-meta { flex-direction: column; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="project-header">
+  <div class="container">
+    <a href="index.html" class="back-button">
+      <i class="fas fa-arrow-left"></i> Back to Portfolio
+    </a>
+    <h1 class="project-title">Global Power Plants: Capacity, Output and the Saudi Data Gap</h1>
+    <p class="project-subtitle">End-to-end analysis of 29,910 power plants in 164 countries: where capacity sits, which plant types exist, what explains output, and why Saudi Arabia needs plant-level generation data.</p>
+    <div class="project-meta">
+      <div class="meta-item">
+        <i class="fas fa-tags"></i>
+        <div>
+          <div class="meta-label">Category</div>
+          <div class="meta-value">Energy Analytics</div>
+        </div>
+      </div>
+      <div class="meta-item">
+        <i class="fab fa-python"></i>
+        <div>
+          <div class="meta-label">Tools Used</div>
+          <div class="meta-value">Python, scikit-learn, Folium, Tableau</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="project-content">
+  <div class="content-grid">
+
+    <div class="main-content">
+      <h2>Project Overview</h2>
+      <p>This project analyses the World Resources Institute Global Power Plant Database (v1.2.0): 29,910 plants in 164 countries. It combines four techniques &mdash; a capacity map, plant clustering, regression, and a fuel-level change over time &mdash; and publishes the result as an interactive Tableau storyboard.</p>
+      <p>A data-coverage check shaped the whole project. Actual generation is reported for only six countries, and 95% of the modelling set is US plants. No Saudi plant reports generation at all, so every generation result is presented as a US benchmark and never as a Saudi or global result.</p>
+
+      <div class="info-card">
+        <h4>Business Question</h4>
+        <p>How does installed power plant capacity vary across countries and fuel types, and which plant characteristics best explain differences in output? Where does Saudi Arabia sit, and what is needed to analyse the output of its plants?</p>
+      </div>
+
+      <h2>Key Insights &amp; Findings</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value">29,910</span>
+          <span class="stat-label">Plants Analysed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">164</span>
+          <span class="stat-label">Countries Mapped</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">76.8%</span>
+          <span class="stat-label">Capacity in the Top 15 Countries</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">97.3%</span>
+          <span class="stat-label">US Output From a Third of Plants</span>
+        </div>
+      </div>
+
+      <h3>Capacity Is Concentrated, and Saudi Arabia Ranks #12</h3>
+      <p>The top 15 countries hold <strong>76.8%</strong> of the capacity in the database (5,572,078 MW). China (24.5%) and the USA (21.4%) alone hold about 46%. Saudi Arabia ranks <strong>#12 with 84,219 MW</strong> (1.5%), ahead of Spain, Italy and Australia, and is the only Middle Eastern country in the top 15.</p>
+
+      <h3>Three Plant Types, One Dominant</h3>
+      <p>K-means clustering on 8,778 plants found three types. <strong>Large mixed-fuel plants</strong> are 33% of plants but hold 93.6% of capacity and produce <strong>97.3% of 2017 output</strong>. The two small groups split mainly by age: newer solar-heavy plants (54% of plants) and older hydro-heavy plants (13%).</p>
+
+      <h3>Plant Size Explains Most of the Output</h3>
+      <p>On plants the model had not seen, capacity alone gives an R-squared of <strong>0.693</strong>. Adding fuel type lifts it to <strong>0.791</strong>. Adding build year changes almost nothing (0.793). Capacity matters most, fuel second, and build year adds nothing. Scores are on a log scale, and fuel partly stands in for plant size, so individual fuel effects are not read as clean.</p>
+
+      <h3>Gas Grew Most; Coal Depends on the Country</h3>
+      <p>Using the 6,654 plants that report generation in all five years (2013 to 2017), gas grew <strong>+14.9%</strong> (US only +16.3%) and nuclear <strong>+2.1%</strong>. Coal rose 3.9% overall, but that combines two opposite stories: US coal fell 3.5% while Indian coal rose 17.1%.</p>
+
+      <h3>The Saudi Data Gap</h3>
+      <p>The database holds 86 Saudi plants with 84,219 MW (oil 59%, gas 41%, two small solar plants), but <strong>no Saudi plant reports generation</strong>. The capacity total was cross-checked against KAPSARC's 2014 national figure (65,506.5 MW). The database is 28.6% higher, which is explained by capacity added after 2014 and not by a data error.</p>
+
+      <h2>Methodology &amp; Approach</h2>
+      <p>The analysis ran as a documented pipeline of five Python notebooks, then was published in Tableau:</p>
+      <ul>
+        <li><strong>Data Quality:</strong> 15 consistency checks. 194 unusual plants (14 above physical maximum output, 180 with negative output) were flagged, kept in the data, and left out of the models only. Nothing was imputed or deleted.</li>
+        <li><strong>Geospatial Analysis:</strong> Capacity added up per country and joined to Natural Earth outlines on the 3-letter country code. A Folium choropleth with fixed colour bands, because China and the USA are far larger than every other country.</li>
+        <li><strong>Clustering:</strong> Log transform and standardisation, elbow method to choose k = 3, then K-means on log capacity, log 2017 output and build year.</li>
+        <li><strong>Regression:</strong> 70/30 train and test split, capacity-only model first, then fuel type and build year compared as an extension. The 317 zero-output plants were checked and the model refitted without them to confirm the finding holds.</li>
+        <li><strong>Time Series:</strong> Generation change by fuel on plants reporting all five years. Decomposition, the Dickey-Fuller test, differencing and autocorrelation were applied to a US monthly natural gas series from the U.S. EIA, because five yearly points are too few for those methods.</li>
+        <li><strong>Storytelling:</strong> A six-point Tableau Public storyboard, a GitHub repository with a README that cites every dataset, and a case study deck.</li>
+      </ul>
+      <p>Checks changed the analysis along the way. A first clustering run without the log transform put 77% of plants in one cluster, and the transform fixed it. A date filter on the EIA series returned 132 months instead of 300 because the national total was labelled two ways across years, and it was corrected before any result was used.</p>
+
+      <h2>Tools &amp; Technologies</h2>
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Pandas</span>
+        <span class="tech-tag">NumPy</span>
+        <span class="tech-tag">scikit-learn</span>
+        <span class="tech-tag">K-Means Clustering</span>
+        <span class="tech-tag">Linear Regression</span>
+        <span class="tech-tag">statsmodels</span>
+        <span class="tech-tag">Folium</span>
+        <span class="tech-tag">Seaborn</span>
+        <span class="tech-tag">Tableau Public</span>
+        <span class="tech-tag">GitHub</span>
+        <span class="tech-tag">Google Colab</span>
+        <span class="tech-tag">Geospatial Analysis</span>
+        <span class="tech-tag">Data Cleaning</span>
+      </div>
+
+      <h2>Business Recommendations</h2>
+      <div class="info-card">
+        <h4>Recommended Next Steps for Saudi Arabia</h4>
+        <ol>
+          <li><strong>Obtain plant-level generation from official Saudi sources</strong> (for example ECRA or KAPSARC; availability to be confirmed). Without it, no Saudi plant can be analysed for output.</li>
+          <li><strong>Calculate the capacity factor of each Saudi plant</strong> and compare it with the US benchmark, placing Saudi plants next to the three plant types.</li>
+          <li><strong>Do not apply the US model to Saudi plants directly.</strong> In the US data, oil plants barely run, while oil and gas make up nearly all Saudi capacity. This is a hypothesis to test, not a result.</li>
+        </ol>
+      </div>
+
+      <h2>Data Limitations</h2>
+      <ul>
+        <li>Generation data exists for only six countries, and 95% of the modelling set is US plants. Results are a US benchmark.</li>
+        <li>The data is the 2019 release (v1.2.0). A newer v1.3.0 (2021) exists. Solar and wind are under-counted (21% and 49% of capacity captured), and reporting quality differs by country.</li>
+        <li>317 plants (3.6%) report exactly 0 GWh in 2017. They are kept, because idle and unreported plants cannot be told apart.</li>
+        <li>Regression scores are on a log scale, so errors in GWh for the largest plants were not measured. The 2013 to 2017 comparison shows a change, not a statistical trend.</li>
+      </ul>
+
+      <h2>Impact &amp; Value Delivered</h2>
+      <p>This analysis gives an energy decision-maker:</p>
+      <ul>
+        <li>A ranked view of where installed capacity sits and where Saudi Arabia stands among 164 countries</li>
+        <li>A US benchmark for how plant size and fuel type relate to output</li>
+        <li>A clear statement of what the data cannot say, so a US result is never read as a Saudi one</li>
+        <li>A reproducible pipeline: notebooks, cleaned data and source citations on GitHub</li>
+      </ul>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-card">
+        <h3>Project Details</h3>
+        <p><strong>Source:</strong> WRI Global Power Plant Database v1.2.0 (CC BY 4.0)</p>
+        <p><strong>Data Size:</strong> 29,910 Plants, 164 Countries</p>
+        <p><strong>Generation Data:</strong> 2013 &ndash; 2017, six countries</p>
+        <p><strong>Analysis Type:</strong> Energy Analytics</p>
+        <a href="https://public.tableau.com/app/profile/husnain.zahoor/viz/Power_Plants_Storyboard/PowerplantscapacityoutputandtheSaudidatagap" target="_blank" rel="noopener" class="project-btn">
+          <i class="fas fa-chart-line"></i> View Tableau Storyboard
+        </a>
+        <a href="https://github.com/husnain537/global-power-plant-capstone-project" target="_blank" rel="noopener" class="project-btn">
+          <i class="fab fa-github"></i> View GitHub Repository
+        </a>
+        <a href="Husnain_Zahoor_Capstone_Case_Study.pdf" target="_blank" rel="noopener" class="project-btn">
+          <i class="fas fa-file-pdf"></i> Download Case Study PDF
+        </a>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Skills Demonstrated</h3>
+        <ul>
+          <li>Data Cleaning &amp; Consistency Auditing</li>
+          <li>Geospatial Mapping (Choropleth)</li>
+          <li>Clustering (K-Means)</li>
+          <li>Regression &amp; Model Evaluation</li>
+          <li>Time Series Analysis</li>
+          <li>Data Storytelling (Tableau Public)</li>
+          <li>Reproducible Documentation (GitHub)</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Related Projects</h3>
+        <p><a href="nhs-ae-project.html" style="color: var(--secondary); text-decoration: none; font-weight: 600;">NHS A&amp;E Performance Analysis &rarr;</a></p>
+        <p><a href="nyc-project.html" style="color: var(--secondary); text-decoration: none; font-weight: 600;">NYC Yellow Taxi Analysis &rarr;</a></p>
+        <p><a href="walmart-project.html" style="color: var(--secondary); text-decoration: none; font-weight: 600;">Walmart Sales Analysis &rarr;</a></p>
+        <p><a href="index.html" style="color: var(--secondary); text-decoration: none; font-weight: 600;">Back to Portfolio &rarr;</a></p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="https://github.com/husnain537" class="footer-link" target="_blank">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/husnainzahoor/" class="footer-link" target="_blank">
+        <i class="fab fa-linkedin-in"></i> LinkedIn
+      </a>
+      <a href="index.html" class="footer-link">
+        <i class="fas fa-home"></i> Portfolio Home
+      </a>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2026 Husnain Zahoor | Data Analyst Portfolio | Power Plant Capacity Case Study</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
